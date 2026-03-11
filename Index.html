@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Store</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#000,#111);
+color:#fff;
+}
+
+/* LOGIN */
+
+#loginTela{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.login-box{
+background:#111;
+padding:40px;
+border-radius:20px;
+width:300px;
+text-align:center;
+}
+
+.login-box input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
+border:none;
+}
+
+.login-box button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#fff;
+color:#000;
+font-weight:600;
+cursor:pointer;
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:15px 25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.8);
+backdrop-filter:blur(20px);
+border-bottom:1px solid #222;
+}
+
+.nav-buttons{
+display:flex;
+gap:10px;
+}
+
+nav button{
+height:36px;
+padding:0 16px;
+border-radius:20px;
+border:none;
+background:#fff;
+color:#000;
+font-weight:600;
+cursor:pointer;
+}
+
+.badge{
+background:red;
+color:#fff;
+font-size:11px;
+padding:2px 7px;
+border-radius:12px;
+}
+
+/* HERO */
+
+.hero{
+height:60vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding-top:80px;
+}
+
+.hero h1{
+font-size:40px;
+background:linear-gradient(90deg,#fff,#777);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* PRODUTOS */
+
+.produtos{
+padding:40px 20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:20px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.card img{
+width:100%;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.price{
+margin:10px 0;
+color:#ccc;
+}
+
+.comprar{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#fff;
+color:#000;
+font-weight:700;
+cursor:pointer;
+}
+
+/* CARRINHO */
+
+.carrinho{
+position:fixed;
+top:0;
+right:-400px;
+width:350px;
+height:100%;
+background:#111;
+padding:20px;
+transition:0.4s;
+overflow:auto;
+}
+
+.carrinho.ativo{
+right:0;
+}
+
+.item{
+margin-top:10px;
+border-bottom:1px solid #333;
+padding-bottom:8px;
+display:flex;
+justify-content:space-between;
+}
+
+.total{
+margin-top:20px;
+font-weight:700;
+}
+
+/* ADMIN */
+
+#adminPanel{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#000;
+padding:40px;
+overflow:auto;
+z-index:5000;
+}
+
+.admin-item{
+border-bottom:1px solid #333;
+padding:10px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginTela">
+
+<div class="login-box">
+
+<h2>Login</h2>
+
+<input id="loginUser" placeholder="Usuário">
+
+<input id="loginSenha" type="password" placeholder="Senha">
+
+<button onclick="fazerLogin()">Entrar</button>
+
+<button onclick="criarConta()">Criar Conta</button>
+
+</div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h2>Elite Store</h2>
+
+<div class="nav-buttons">
+
+<button onclick="toggleCarrinho()">
+Carrinho <span id="badge" class="badge">0</span>
+</button>
+
+<button onclick="abrirAdmin()">
+Admin
+</button>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Elite Experience</h1>
+<p>Luxo e Exclusividade</p>
+
+</section>
+
+<!-- PRODUTOS -->
+
+<section class="produtos">
+
+<div class="card">
+<img src="https://picsum.photos/400/300?1">
+<h3>Produto One</h3>
+<div class="price">R$ 50</div>
+<button class="comprar" onclick="comprar('Produto One',50)">Comprar</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400/300?2">
+<h3>Produto Two</h3>
+<div class="price">R$ 90</div>
+<button class="comprar" onclick="comprar('Produto Two',90)">Comprar</button>
+
+<div class="card">
+<img src="https://share.google/images/MBs3GwJAMClj9JpDo">
+<h3>Produto One</h3>
+<div class="price">R$ 50</div>
+<button class="comprar" onclick="comprar('Produto One',50)">Comprar</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- CARRINHO -->
+
+<div id="carrinho" class="carrinho">
+
+<h2>Seu Carrinho</h2>
+
+<div id="itens"></div>
+
+<div id="total" class="total">Total: R$ 0</div>
+
+<button onclick="finalizar()" style="margin-top:20px;width:100%;padding:10px;border:none;border-radius:10px;background:#fff;color:#000;font-weight:700;">
+Finalizar compra
+</button>
+
+</div>
+
+<!-- ADMIN -->
+
+<div id="adminPanel">
+
+<h1>Painel Admin</h1>
+
+<h2>Total de vendas</h2>
+
+<h2 id="totalVendas">R$ 0</h2>
+
+<h3>Pedidos</h3>
+
+<div id="listaPedidos"></div>
+
+<button onclick="fecharAdmin()" style="margin-top:20px;padding:10px;border:none;border-radius:10px;">
+Fechar
+</button>
+
+</div>
+
+<script>
+
+let carrinho=[]
+let pedidos=[]
+let tipoUsuario=""
+
+/* LOGIN */
+
+function fazerLogin(){
+
+let user=document.getElementById("loginUser").value.trim()
+let senha=document.getElementById("loginSenha").value.trim()
+
+// ADMIN
+
+if(user==="Mendes2026" && senha==="mendes2026@"){
+
+tipoUsuario="admin"
+
+document.getElementById("loginTela").style.display="none"
+
+alert("Login admin realizado")
+
+return
+
+}
+
+// CONTAS SALVAS
+
+let contas=JSON.parse(localStorage.getItem("contas")) || []
+
+let conta=contas.find(c=>c.user===user && c.senha===senha)
+
+if(conta){
+
+tipoUsuario="user"
+
+document.getElementById("loginTela").style.display="none"
+
+alert("Login realizado")
+
+return
+
+}
+
+alert("Usuário ou senha incorretos")
+
+}
+
+/* CRIAR CONTA */
+
+function criarConta(){
+
+let user=prompt("Crie um usuário")
+let senha=prompt("Crie uma senha")
+
+if(!user || !senha){
+
+alert("Preencha tudo")
+return
+
+}
+
+let contas=JSON.parse(localStorage.getItem("contas")) || []
+
+contas.push({user,senha})
+
+localStorage.setItem("contas",JSON.stringify(contas))
+
+alert("Conta criada! Faça login.")
+
+}
+
+/* CARRINHO */
+
+function toggleCarrinho(){
+
+document.getElementById("carrinho").classList.toggle("ativo")
+
+}
+
+function comprar(nome,preco){
+
+carrinho.push({nome,preco})
+
+atualizarCarrinho()
+
+}
+
+function atualizarCarrinho(){
+
+let itens=document.getElementById("itens")
+let total=0
+
+itens.innerHTML=""
+
+carrinho.forEach(item=>{
+
+total+=item.preco
+
+itens.innerHTML+=`
+<div class="item">
+<span>${item.nome}</span>
+<span>R$ ${item.preco}</span>
+</div>
+`
+
+})
+
+document.getElementById("total").innerText="Total: R$ "+total
+document.getElementById("badge").innerText=carrinho.length
+
+}
+
+/* FINALIZAR */
+
+function finalizar(){
+
+let total=0
+
+carrinho.forEach(item=>{
+total+=item.preco
+})
+
+pedidos.push({itens:[...carrinho],total})
+
+carrinho=[]
+
+atualizarCarrinho()
+
+alert("Compra realizada")
+
+}
+
+/* ADMIN */
+
+function abrirAdmin(){
+
+if(tipoUsuario!=="admin"){
+
+alert("Apenas administrador pode acessar")
+
+return
+
+}
+
+document.getElementById("adminPanel").style.display="block"
+
+mostrarPedidos()
+
+}
+
+function fecharAdmin(){
+
+document.getElementById("adminPanel").style.display="none"
+
+}
+
+function mostrarPedidos(){
+
+let lista=document.getElementById("listaPedidos")
+let total=0
+
+lista.innerHTML=""
+
+pedidos.forEach((p,i)=>{
+
+total+=p.total
+
+lista.innerHTML+=`
+<div class="admin-item">
+Pedido ${i+1} - R$ ${p.total}
+</div>
+`
+
+})
+
+document.getElementById("totalVendas").innerText="R$ "+total
+
+}
+
+</script>
+
+</body>
+</html>
